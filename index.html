@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="miniapp-id" content="forum-currency-calculator" />
+  <meta name="miniapp-version" content="1.0.0" />
+  <title>Forum Currency Calculator</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="widget-shell" data-miniapp-root>
+    <header class="widget-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">FX</div>
+        <div>
+          <p class="eyebrow">Islamic Economy Hub</p>
+          <h1>Калькулятор валют</h1>
+        </div>
+      </div>
+
+      <div class="session-panel" aria-live="polite">
+        <span class="session-dot" id="sessionDot"></span>
+        <span id="sessionStatus">Контекст загружается</span>
+      </div>
+    </header>
+
+    <section class="context-strip" aria-label="Контекст участника">
+      <div>
+        <span class="muted-label">Участник</span>
+        <strong id="userName">Гость форума</strong>
+      </div>
+      <div>
+        <span class="muted-label">Роль</span>
+        <strong id="userRole">user</strong>
+      </div>
+      <div>
+        <span class="muted-label">Miniapp</span>
+        <strong id="miniappName">Forum Currency Calculator</strong>
+      </div>
+    </section>
+
+    <main class="fx-layout">
+      <section class="converter-panel" aria-label="Калькулятор валют">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">FX Desk</p>
+            <h2>Пересчет для сделок и встреч</h2>
+          </div>
+          <button class="icon-btn" id="swapBtn" type="button" aria-label="Поменять валюты" title="Поменять валюты">⇄</button>
+        </div>
+
+        <label>
+          Сумма
+          <input id="amountInput" inputmode="decimal" type="number" min="0" step="0.01" value="100000" />
+        </label>
+
+        <div class="currency-grid">
+          <label>
+            Из валюты
+            <select id="fromCurrency"></select>
+          </label>
+          <label>
+            В валюту
+            <select id="toCurrency"></select>
+          </label>
+        </div>
+
+        <div class="result-panel">
+          <span>Итого</span>
+          <strong id="resultValue">-</strong>
+          <small id="rateLine">Курс будет рассчитан автоматически</small>
+        </div>
+
+        <div class="amount-actions" aria-label="Быстрый выбор суммы">
+          <button type="button" data-amount="10000">10 тыс.</button>
+          <button type="button" data-amount="50000">50 тыс.</button>
+          <button type="button" data-amount="100000">100 тыс.</button>
+          <button type="button" data-amount="500000">500 тыс.</button>
+        </div>
+
+        <button class="primary-btn" id="calculateBtn" type="button">Зафиксировать расчет</button>
+      </section>
+
+      <aside class="rates-panel" aria-label="Популярные валютные коридоры">
+        <div class="section-head">
+          <h2>Коридоры форума</h2>
+          <span>индикативно</span>
+        </div>
+        <div class="corridor-list" id="corridorList"></div>
+
+        <div class="note-panel">
+          <strong>Для сайта и iframe</strong>
+          <span>Виджет сам сообщает host-приложению высоту, открытие и сохраненные расчеты.</span>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="./miniapp-sdk.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

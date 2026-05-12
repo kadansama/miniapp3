@@ -1,0 +1,28 @@
+{
+  "id": "forum-currency-calculator",
+  "name": "Forum Currency Calculator",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "description": "Widget-ready miniapp for indicative currency conversion during economic forum meetings.",
+  "integration": {
+    "modes": ["standalone", "launch_token", "host_bridge"],
+    "launchTokenQuery": "launch_token",
+    "contextEndpoint": "/api/miniapp-sessions/{launch_token}",
+    "messages": {
+      "fromMiniapp": [
+        "MINIAPP_READY",
+        "MINIAPP_CONTEXT_REQUESTED",
+        "MINIAPP_OPENED",
+        "MINIAPP_RESIZE",
+        "CURRENCY_CONVERSION_CALCULATED",
+        "MINIAPP_CLOSE_REQUESTED"
+      ],
+      "fromHost": [
+        "MINIAPP_CONTEXT",
+        "MINIAPP_LOGOUT",
+        "MINIAPP_THEME"
+      ]
+    }
+  },
+  "permissions": ["profile:read", "fx:calculate"]
+}
